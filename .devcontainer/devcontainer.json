@@ -1,0 +1,12 @@
+{
+  "name": "sales-data-pipeline",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": {
+      "label": "Northstar dashboard",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-dashboard.sh"
+}
