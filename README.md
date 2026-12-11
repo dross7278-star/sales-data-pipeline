@@ -54,6 +54,31 @@ is incorrect, it reports the row and stops without loading part of that file.
 If a later file contains an existing `order_id`, its saved sale is updated
 instead of creating a duplicate.
 
+## Deploy the dashboard to Vercel
+
+The dashboard can run on Vercel as a serverless function using
+[api/index.py](api/index.py), [vercel.json](vercel.json), and
+[requirements.txt](requirements.txt).
+
+1. Create a hosted PostgreSQL database (for example [Neon](https://neon.tech),
+   Vercel's Postgres integration, or Supabase) — Vercel cannot reach the local
+   Docker database. Load your sales data into it:
+
+   ```sh
+   export DATABASE_URL=<your hosted database url>
+   python -m sales_pipeline --input data/sales.csv
+   ```
+
+2. Import this GitHub repository at <https://vercel.com/new> (or run
+   `npx vercel` from the project root). No build settings are needed.
+
+3. In the Vercel project settings, add an environment variable named
+   `DATABASE_URL` with the hosted database's connection string, then deploy.
+
+Every push to `main` redeploys the site. Note that the dashboard has no
+login, so anyone with the URL can see it unless you enable Vercel's
+deployment protection.
+
 ## See the reports
 
 Run the queries in [sql/analytics.sql](sql/analytics.sql) using a PostgreSQL

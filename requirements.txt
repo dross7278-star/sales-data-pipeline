@@ -1,0 +1,4 @@
+# Used by Vercel to install dependencies for the serverless function.
+# Keep in sync with pyproject.toml.
+Flask>=3.1,<4
+psycopg[binary]>=3.2,<4
